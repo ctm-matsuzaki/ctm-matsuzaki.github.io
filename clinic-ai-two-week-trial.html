@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="UTF-8">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-JB8M4CBSRM"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+
+gtag('config', 'G-JB8M4CBSRM');
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第3回｜クリニックのAI導入を2週間試すには？ 時間の測り方とスタッフへの教え方 | CTM</title><meta name="description" content="クリニックでAIを2週間試す手順を、受付メールを例に紹介。スタッフへの教え方、確認・修正を含む時間の測り方、続けるかの判断を整理します。">
+<meta name="robots" content="index, follow"><link rel="canonical" href="https://clinic-total-management.com/clinic-ai-two-week-trial.html">
+<meta property="og:type" content="article"><meta property="og:title" content="第3回｜クリニックのAI導入を2週間試すには？ 時間の測り方とスタッフへの教え方 | CTM"><meta property="og:description" content="クリニックでAIを2週間試す手順を、受付メールを例に紹介。スタッフへの教え方、確認・修正を含む時間の測り方、続けるかの判断を整理します。"><meta property="og:url" content="https://clinic-total-management.com/clinic-ai-two-week-trial.html"><meta property="og:site_name" content="CTM（Clinic Total Management）"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://clinic-total-management.com/images/ctm-column-ai-trial-clock-checklist-1440.webp">
+<meta property="og:image:alt" content="診療所の机に置かれた時計とチェック表">
+<link rel="icon" href="favicon.ico"><link rel="stylesheet" href="style.css"><style id="ctm-header-style">
+    :root{
+      --ctm-glass-mint: 173,231,209; /* #ADE7D1 */
+      --ctm-ink:#264a27;
+      --ctm-header-height:64px;
+      --ctm-wrap:max(92%,1100px);
+      --ctm-ease:cubic-bezier(.2,.7,.2,1);
+      --ctm-radius:14px;
+      --ctm-z-header:1000;
+      --ctm-z-drawer:1100;
+    }
+
+    /* 常に画面上部に固定（PC/スマホ）＋すりガラス */
+    .ctm-header{
+      position:fixed; top:0; left:0; right:0; z-index:var(--ctm-z-header);
+      height:var(--ctm-header-height);
+      --glass-alpha:.18;
+      background: rgba(var(--ctm-glass-mint), var(--glass-alpha));
+      -webkit-backdrop-filter: saturate(140%) blur(10px);
+      backdrop-filter: saturate(140%) blur(10px);
+      border-bottom:1px solid rgba(38,74,39,.12);
+      display:flex; align-items:center;
+      transition:box-shadow .25s var(--ctm-ease), background-color .25s var(--ctm-ease);
+      padding-top: env(safe-area-inset-top, 0px);
+    }
+    .ctm-header.is-scrolled{ --glass-alpha:.34; box-shadow:0 6px 14px rgba(0,0,0,.08); }
+
+    .ctm-container{
+      width:var(--ctm-wrap); margin:0 auto;
+      display:flex; align-items:center; gap:16px;
+      justify-content:flex-end; /* ロゴ無しなので右寄せ */
+    }
+    @media (max-width:979.98px){ .ctm-container{justify-content:space-between;} }
+
+    .ctm-nav ul{
+      margin:0; padding:0; list-style:none;
+      display:flex; gap:32px;               /* メニュー間隔広め */
+    }
+    .ctm-nav a{
+      display:inline-block; padding:10px 6px;
+      font-weight:800; letter-spacing:.06em; /* 文字間隔UP */
+      color:var(--ctm-ink); text-decoration:none;
+      text-underline-offset:4px;
+    }
+    .ctm-nav a[aria-current="page"]{ position:relative; }
+    .ctm-nav a[aria-current="page"]::after{
+      content:""; position:absolute; left:0; right:0; bottom:6px;
+      height:2px; background:var(--ctm-ink); border-radius:2px;
+    }
+
+    /* ハンバーガー */
+    .ctm-hamb{ display:none; position:relative; width:40px; height:40px; border:0; background:transparent; cursor:pointer; }
+    .ctm-hamb span,.ctm-hamb::before,.ctm-hamb::after{
+      content:""; position:absolute; left:9px; right:9px; height:2px; background:var(--ctm-ink);
+      transition:transform .25s var(--ctm-ease), opacity .2s var(--ctm-ease);
+    }
+    .ctm-hamb span{top:19px} .ctm-hamb::before{top:12px} .ctm-hamb::after{top:26px}
+    .ctm-hamb[aria-expanded="true"] span{opacity:0}
+    .ctm-hamb[aria-expanded="true"]::before{transform:translateY(7px) rotate(45deg)}
+    .ctm-hamb[aria-expanded="true"]::after{transform:translateY(-7px) rotate(-45deg)}
+
+    /* モバイルドロワー */
+    .ctm-drawer{
+      position:fixed; inset:0; z-index:var(--ctm-z-drawer);
+      display:grid; grid-template-rows:auto 1fr;
+      background:rgba(0,0,0,.0); opacity:0; pointer-events:none;
+      transition:opacity .25s var(--ctm-ease), background .25s var(--ctm-ease);
+    }
+    .ctm-drawer[aria-hidden="false"]{ opacity:1; pointer-events:auto; background:rgba(0,0,0,.2); }
+    .ctm-drawer__panel{
+      position:relative; /* ×配置用 */
+      margin:0; border-radius:0 0 var(--ctm-radius) var(--ctm-radius);
+      background: rgba(var(--ctm-glass-mint), .9); /* 視認性確保で少し濃い */
+      -webkit-backdrop-filter: saturate(140%) blur(12px);
+      backdrop-filter: saturate(140%) blur(12px);
+      transform:translateY(-12px); opacity:.0;
+      transition:transform .25s var(--ctm-ease), opacity .25s var(--ctm-ease);
+    }
+    .ctm-drawer[aria-hidden="false"] .ctm-drawer__panel{ transform:translateY(0); opacity:1; }
+    .ctm-drawer nav{ padding:10px 16px 20px; }
+    .ctm-drawer ul{ display:grid; gap:10px; margin:0; padding:0; list-style:none; }
+    .ctm-drawer a{ display:block; padding:14px 10px; font-weight:800; border-radius:10px; color:var(--ctm-ink); text-decoration:none; }
+    .ctm-drawer a:hover{ background:rgba(0,0,0,.06); }
+
+    /* ×ボタン */
+    .ctm-close{
+      position:absolute; top:6px; right:4px;
+      width:40px; height:40px; border:0; background:transparent; cursor:pointer;
+    }
+    .ctm-close::before,.ctm-close::after{
+      content:""; position:absolute; left:10px; right:10px; top:19px; height:2px;
+      background:var(--ctm-ink); border-radius:2px;
+    }
+    .ctm-close::before{ transform:rotate(45deg); }
+    .ctm-close::after{ transform:rotate(-45deg); }
+    .ctm-close:active{ transform:translateY(1px); }
+
+    /* 表示切替 */
+    @media (min-width:980px){ .ctm-hamb{display:none} .ctm-nav{display:block} .ctm-drawer{display:none} }
+    @media (max-width:979.98px){ .ctm-nav{display:none} .ctm-hamb{display:inline-block} }
+
+    /* （任意）本文をヘッダー分だけ下げたい場合は有効化
+    body{ padding-top: var(--ctm-header-height); }
+    */
+  </style><link rel="stylesheet" href="columns.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://clinic-total-management.com/clinic-ai-two-week-trial.html",
+      "url": "https://clinic-total-management.com/clinic-ai-two-week-trial.html",
+      "headline": "第3回｜クリニックのAI導入を2週間試すには？ 時間の測り方とスタッフへの教え方",
+      "description": "クリニックでAIを2週間試す手順を、受付メールを例に紹介。スタッフへの教え方、確認・修正を含む時間の測り方、続けるかの判断を整理します。",
+      "inLanguage": "ja",
+      "publisher": {
+        "@type": "Organization",
+        "name": "CTM",
+        "url": "https://clinic-total-management.com/"
+      },
+      "datePublished": "2026-12-04",
+      "dateModified": "2026-12-04",
+      "mainEntityOfPage": "https://clinic-total-management.com/clinic-ai-two-week-trial.html",
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://clinic-total-management.com/images/ctm-column-ai-trial-clock-checklist-1440.webp",
+        "width": 1440,
+        "height": 960
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "ホーム",
+          "item": "https://clinic-total-management.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "コラム",
+          "item": "https://clinic-total-management.com/columns.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "第3回｜クリニックのAI導入を2週間試すには？ 時間の測り方とスタッフへの教え方",
+          "item": "https://clinic-total-management.com/clinic-ai-two-week-trial.html"
+        }
+      ]
+    }
+  ]
+}
+</script></head><body class="page-column"><header class="ctm-header" id="ctm-header">
+    <div class="ctm-container">
+      <a class="ctm-logo" href="index.html" aria-label="CTM ホーム">
+        <img src="images/ctm-logo-header.png" alt="CTM Clinic Total Management" width="1075" height="650">
+      </a>
+      <nav class="ctm-nav" aria-label="主要メニュー">
+        <ul>
+          <li><a href="index.html">ホーム</a></li>
+          <li><a href="message.html">代表挨拶</a></li>
+          <li><a href="company.html">会社情報</a></li>
+          <li><a href="clinic-office-manager.html">事務長とは</a></li>
+          <li><a href="services.html">サービス</a></li>
+          <li><a href="cases.html">導入事例</a></li>
+          <li><a href="columns.html">コラム</a></li>
+          <li><a href="index.html#price">料金</a></li>
+          <li><a href="https://forms.gle/JbpikABfqXwCGdzW9" target="_blank" rel="noopener" data-contact-event="contact_header">お問い合わせ</a></li>
+        </ul>
+      </nav>
+      <button class="ctm-hamb" aria-label="メニュー" aria-controls="ctm-drawer" aria-expanded="false"><span></span></button>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <aside class="ctm-drawer" id="ctm-drawer" aria-hidden="true">
+      <div class="ctm-drawer__panel">
+        <button class="ctm-close" type="button" aria-label="メニューを閉じる"></button>
+        <nav aria-label="モバイルメニュー">
+          <ul>
+            <li><a href="index.html">ホーム</a></li>
+            <li><a href="message.html">代表挨拶</a></li>
+            <li><a href="company.html">会社情報</a></li>
+          <li><a href="clinic-office-manager.html">事務長とは</a></li>
+            <li><a href="services.html">サービス</a></li>
+            <li><a href="cases.html">導入事例</a></li>
+          <li><a href="columns.html">コラム</a></li>
+            <li><a href="index.html#price">料金</a></li>
+            <li><a href="https://forms.gle/JbpikABfqXwCGdzW9" target="_blank" rel="noopener" data-contact-event="contact_header">お問い合わせ</a></li>
+          </ul>
+        </nav>
+      </div>
+    </aside>
+  </header>
+<main class="column-main"><nav class="column-crumb" aria-label="パンくず"><ol><li><a href="index.html">ホーム</a></li><li><a href="columns.html">コラム</a></li><li aria-current="page">第3回｜クリニックのAI導入を2週間試すには？ 時間の測り方とスタッフへの教え方</li></ol></nav><h1>第3回｜クリニックのAI導入を2週間試すには？ 時間の測り方とスタッフへの教え方</h1><p class="column-date">公開日：<time datetime="2026-12-04">2026年12月4日</time></p><figure class="column-hero-image"><img src="images/ctm-column-ai-trial-clock-checklist-960.webp" srcset="images/ctm-column-ai-trial-clock-checklist-480.webp 480w, images/ctm-column-ai-trial-clock-checklist-960.webp 960w, images/ctm-column-ai-trial-clock-checklist-1440.webp 1440w" sizes="(max-width: 600px) calc(100vw - 40px), 860px" width="1440" height="960" alt="診療所の机に置かれた時計とチェック表" fetchpriority="high" decoding="async"></figure>
+<p>クリニックでAIを試すと、下書きはすぐにできても、内容を確かめたり、別の画面に転記したりするのに時間がかかることがあります。導入するかどうかは、AIが文章を出す速さよりも、担当者が仕事を終えるまでの時間と、仕上がりの両方で判断します。</p>
+<p>最初は一つの業務に絞り、1週目に今のやり方を測り、2週目にAIを使ったやり方を試します。この記事では、受付メールを例に、試す仕事の選び方、スタッフへの教え方、結果の見方を紹介します。</p>
+<h2>1．何を試すか、どこまで任せるかを決める</h2>
+<p>最初の候補は、繰り返し発生し、正しい仕上がりを担当者が判断しやすい仕事です。たとえば「初診時の持ち物を案内するメール」「院内のお知らせ」「新人向けの業務チェックリスト」などです。</p>
+<p>受付メールなら、対象を「初診時の持ち物の案内」に絞ります。AIには、公開済みの情報から下書きを作らせます。担当者は、氏名や予約日時を院内のメール画面で入力し、持ち物や来院時刻を確認してから送信します。患者さんのメール本文はAIに貼り付けず、症状や薬の相談が含まれる場合は院内で決めた担当者に回します。</p>
+<p>すでに定型文を使っているなら、比較相手は「毎回ゼロから書く場合」ではなく、今の定型文を使う場合です。毎回ほぼ同じ文章で済むなら、AIを使うより、定型文を一つ整えるほうが早いこともあります。</p>
+<h2>2．スタッフに教えるときは、同じ例題を一緒にやる</h2>
+<p>最初の説明では、ツールの機能を一通り教えるより、実際の仕事に近い架空の例題を一件、一緒に処理します。そこで使った指示文と、送信前に何を見るかを一枚にまとめ、次は担当者に一人で試してもらいます。</p>
+<p>受付メールなら、最初の指示文は次のくらいで十分です。</p>
+<blockquote class="column-quote"><p>以下の公開済みの案内だけを使って、初診時の持ち物を伝えるメールの下書きを作ってください。案内にない情報は補わず、「担当者確認」と記載してください。患者名と予約日時を入れる欄は空欄にしてください。</p></blockquote>
+<p>確認表には「持ち物は最新の案内どおりか」「院内で決めていない内容が足されていないか」「宛先と予約日時は合っているか」を載せます。担当者が一人で迷った箇所は、指示文や確認表を直す材料になります。</p>
+<h2>3．下書きから確認・修正が終わるまでの時間を測る</h2>
+<p>1週目と2週目で、同じ種類の仕事をできるだけ同じ条件で比べます。記録するのは「件数」「完了までにかかった時間」「修正した内容」の3つです。AIを使った週は、指示を入力する時間、出力を確認する時間、修正や転記の時間も含めます。</p>
+<table class="column-table"><thead><tr><th scope="col">記録する項目</th><th scope="col">定型メールでの記録例</th></tr></thead><tbody>
+<tr><th scope="row">対象</th><td>初診時の持ち物を案内するメール</td></tr>
+<tr><th scope="row">完了までの時間</th><td>下書き開始から、宛先・日時・内容を確認して送信するまで</td></tr>
+<tr><th scope="row">修正した内容</th><td>持ち物の抜け、院内で決めていない案内の追加など</td></tr>
+</tbody></table>
+<p>たとえば、定型メールが確認込みで1件5分から3分になったとします。1日10件を月20日処理するなら、1日20分、月6時間40分の短縮です。これは試算例です。実際には自院の件数で計算し、スタッフへの説明や定型文の更新にかかる手間、ツールの費用も含めて判断します。</p>
+<p>電子カルテで試す場合も考え方は同じです。院内で承認した環境を使い、たとえば医師1人の再診記録に範囲を絞ります。測るのは、下書きから医師が確認・修正して確定するまでの時間です。薬剤名や用量の誤り、記載漏れなど、見つかった修正も記録します。診療記録の確認に使う場合は、AIが示した指摘を元の記録で確かめる時間も含めます。</p>
+<h2>4．2週間後に「続ける・直して試す・やめる」を決める</h2>
+<p>作業時間が減り、確認すべき項目を守れて、担当者が一人でも使えるなら、今の範囲で続けます。確認に時間がかかるなら、対象をさらに絞るか、指示文や確認表を直して試します。重要な誤りが繰り返される場合や、今の定型文のほうが早い場合は、その業務での利用を見直します。</p>
+<p>最初の成果は、院内の仕事を一気に変えることではありません。たとえば「受付の定型メールが1件2分短くなり、別のスタッフでも同じ手順で対応できる」と分かれば、次に広げるか判断できます。</p>
+<p>自院で試す業務の選定、スタッフ向けの手順づくり、導入前後の効果測定を進めたい方は、<a href="index.html#contact">CTMへご相談ください</a>。</p>
+<aside class="column-related" aria-label="関連ページ"><h2>関連ページ</h2><ul><li><a href="clinic-ai-introduction.html">AI連載 第1回：クリニックのAI導入、何から始める？</a></li><li><a href="clinic-ai-rules.html">AI連載 第2回：メール・文書・電子カルテの院内ルール</a></li><li><a href="columns.html">コラム一覧</a></li><li><a href="services.html">事務長代行サービス</a></li></ul></aside></main><footer class="global-footer" role="contentinfo">
+    <nav class="global-footer__nav" aria-label="フッターナビ">
+      <a href="index.html">ホーム</a>
+      <a href="message.html">代表挨拶</a>
+      <a href="company.html">会社情報</a>
+      <a href="clinic-office-manager.html">事務長とは</a>
+      <a href="services.html">サービス</a>
+      <a href="cases.html">導入事例</a>
+      <a href="columns.html">コラム</a>
+      <a href="index.html#price">料金</a>
+      <a href="https://forms.gle/JbpikABfqXwCGdzW9" target="_blank" rel="noopener" data-contact-event="contact_top_cta">お問い合わせ</a>
+    </nav>
+    <p class="global-footer__copy">© <span id="gf-year"></span> CTM（クリニックトータルマネージメント）</p>
+  </footer><script>
+    // フッター年号
+    (function(){var y=document.getElementById('gf-year'); if(y) y.textContent=new Date().getFullYear();})();
+
+    // ヘッダー：ドロワー開閉（×/リンク/背景/Escで閉じる）＋スクロール影
+    (function(){
+      var btn    = document.querySelector('.ctm-hamb');
+      var drawer = document.getElementById('ctm-drawer');
+      var header = document.getElementById('ctm-header');
+
+      function toggle(open){
+        if(!btn || !drawer) return;
+        btn.setAttribute('aria-expanded', String(open));
+        drawer.setAttribute('aria-hidden', String(!open));
+        document.body.style.overflow = open ? 'hidden' : '';
+      }
+
+      if(btn && drawer){
+        // ハンバーガーで開閉
+        btn.addEventListener('click', function(){
+          toggle(btn.getAttribute('aria-expanded')!=='true');
+        });
+        // 背景タップで閉じる
+        drawer.addEventListener('click', function(e){
+          if(e.target === drawer) toggle(false);
+        });
+        // ×ボタンで閉じる
+        var closeB = drawer.querySelector('.ctm-close');
+        if(closeB){ closeB.addEventListener('click', function(){ toggle(false); }); }
+        // メニューリンクで閉じる
+        drawer.querySelectorAll('a').forEach(function(a){
+          a.addEventListener('click', function(){ toggle(false); });
+        });
+        // Escキーで閉じる
+        document.addEventListener('keydown', function(e){
+          if(e.key === 'Escape') toggle(false);
+        });
+      }
+
+      // スクロールでガラス濃度＆影
+      function onScroll(){ header && header.classList.toggle('is-scrolled', window.scrollY > 4); }
+      onScroll(); window.addEventListener('scroll', onScroll, {passive:true});
+    })();
+
+    // GA4：お問い合わせリンクのクリック計測
+    (function(){
+      document.addEventListener('click', function(e){
+        var link = e.target.closest && e.target.closest('a[data-contact-event]');
+        if(!link || typeof gtag !== 'function') return;
+        gtag('event', link.getAttribute('data-contact-event'), {
+          event_category: 'contact',
+          event_label: (link.textContent || '').trim(),
+          link_url: link.href,
+          page_path: location.pathname
+        });
+      });
+    })();
+  </script>
+</body></html>
